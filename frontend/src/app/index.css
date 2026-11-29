@@ -159,8 +159,6 @@ h1 {
 }
 
 
-
-
 .hero-parent {
   max-width: 1200px;
   width: 100%;
@@ -426,11 +424,6 @@ h1 {
 }
 
 
-
-
-/**/
-
-/* Затемнённый фон на весь экран */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -442,7 +435,7 @@ h1 {
   z-index: 1000;
 }
 
-/* Сама карточка формы по центру */
+
 .login-modal {
   position: relative;
   width: 100%;
@@ -474,7 +467,7 @@ h1 {
   font-weight: 700;
 }
 
-/* Крестик закрытия */
+
 .close-btn {
   position: absolute;
   top: 16px;
@@ -494,7 +487,7 @@ h1 {
   background: rgba(255, 255, 255, 0.1);
 }
 
-/* Поля ввода */
+
 .login-inputs {
   display: flex;
   flex-direction: column;
@@ -546,7 +539,7 @@ h1 {
   margin-bottom: 16px;
 }
 
-/* Кнопка отправки */
+
 .submit-btn {
   width: 100%;
   padding: 14px;
@@ -647,6 +640,36 @@ h1 {
    max-width: 100%;
  }
 
+<<<<<<< Updated upstream
+=======
+ .auth-buttons {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+ }
+
+ .register-btn {
+   background-color: #2563eb;
+   color: #ffffff;
+   border: none;
+   border-radius: 9999px;
+   padding: 8px 20px;
+   font-size: 14px;
+   font-weight: 600;
+   cursor: pointer;
+   transition: background-color 0.2s ease, transform 0.1s ease;
+ }
+
+ .register-btn:hover {
+   background-color: #1d4ed8;
+ }
+
+ .register-btn:active {
+   transform: scale(0.97);
+ }
+
+
+>>>>>>> Stashed changes
  @media (max-width: 1024px) {
    .artists-list {
      grid-template-columns: repeat(3, minmax(0, 1fr));

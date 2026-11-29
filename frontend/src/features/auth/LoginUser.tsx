@@ -15,7 +15,7 @@ type ErrorInput = Partial<Record<string, string>>
 export default function LoginForm({onClose}: {onClose: () => void}) {
   const [input, setInput] = useState<LoginInput>({username: '', password: ''})
   const [error, setError] = useState<ErrorInput>({})
-  const login = useAuthStore((state) => state.login)
+  const setToken = useAuthStore((state) => state.setToken)
 
  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -32,7 +32,7 @@ export default function LoginForm({onClose}: {onClose: () => void}) {
       try {
         const data = await RequestLogin(result.data)
         console.log('Data:', data)
-        login(data.access, data.refresh)
+        setToken(data.access, data.refresh)
        }
       catch(err) {
            setError({final: 'Wrong password or username' })
