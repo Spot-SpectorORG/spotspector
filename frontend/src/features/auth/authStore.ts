@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware'
 
 type AuthState = {
   isAuth: boolean,
-  login: (access: string, refresh: string) => void,
+  setToken: (access: string, refresh: string) => void,
   logout: () => void,
 }
 
@@ -11,7 +11,7 @@ export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
       isAuth: Boolean(localStorage.getItem('access')),
-      login: (access, refresh) => {
+      setToken: (access, refresh) => {
         localStorage.setItem('access', access);
           localStorage.setItem('refresh', refresh)
         set({isAuth: true})

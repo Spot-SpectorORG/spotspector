@@ -3,11 +3,16 @@ import logoIcon from '../../images/spotspector-icon.svg'
 import authorLogo from '../../images/author-logo.png'
 import authorLogo2 from '../../images/author-logo2.png'
 import LoginForm from '../features/auth/LoginUser'
+import RegisterForm from '../features/auth/RegisterUser'
 import {Artists} from '../enties/artist/ArtistsBlock'
 import { useAuthStore } from '../features/auth/authStore'
+import {Albums} from '../enties/album/AlbumBlock'
 import {useState} from 'react'
 
-function Navbar({onOpenLogin}: {onOpenLogin: () => void}) {
+function Navbar({ onOpenLogin, onOpenRegister }: {
+  onOpenLogin: () => void
+  onOpenRegister: () => void
+}) {
   const { isAuth, logout } = useAuthStore()
 
   return (
@@ -23,7 +28,11 @@ function Navbar({onOpenLogin}: {onOpenLogin: () => void}) {
           <a href="">Contact</a>
         </div>
 
-        {isAuth ? <button className="login-btn" onClick={logout}>Log out</button> : <button className="login-btn" onClick={onOpenLogin}>Log in</button> }
+        {isAuth ? (<button className="login-btn" onClick={logout}>Log out</button>) : (<div className="auth-buttons">
+          <button className="login-btn" onClick={onOpenLogin}>Log in</button>
+          <button className="register-btn" onClick={onOpenRegister}>Sign up</button>
+        </div>
+        )}
        </div>
      </div>
    )
@@ -99,46 +108,47 @@ function Hero() {
 //   )
 // }
 
-function Albums() {
-  return (
-    <section className="albums" id="albums">
-      <h2>Albums</h2>
+// function Albums() {
+//   return (
+//     <section className="albums" id="albums">
+//       <h2>Albums</h2>
 
-      <div className="album-container">
-        <a href="">
-          <img src={undefined} alt="" />
-          <p>album1</p>
-        </a>
-        <a href="">
-          <img src={undefined} alt="" />
-          <p>album2</p>
-        </a>
-        <a href="">
-          <img src={undefined} alt="" />
-          <p>album3</p>
-        </a>
-        <a href="">
-          <img src={undefined} alt="" />
-          <p>album4</p>
-        </a>
-      </div>
-     </section>
-   )
-}
+//       <div className="album-container">
+//         <a href="">
+//           <img src={undefined} alt="" />
+//           <p>album1</p>
+//         </a>
+//         <a href="">
+//           <img src={undefined} alt="" />
+//           <p>album2</p>
+//         </a>
+//         <a href="">
+//           <img src={undefined} alt="" />
+//           <p>album3</p>
+//         </a>
+//         <a href="">
+//           <img src={undefined} alt="" />
+//           <p>album4</p>
+//         </a>
+//       </div>
+//      </section>
+//    )
+// }
 
 
 export default function RenderLandingPage() {
   const [isOpen, setIsOpen] = useState(false);
   const isAuth = useAuthStore((state) => state.isAuth)
+  const [isRegisterOpen, setIsRegisterOpen] = useState(false)
 
   return (
     <div className="children">
-      <Navbar onOpenLogin={() => setIsOpen(true)}/>
+      <Navbar onOpenLogin={() => setIsOpen(true)} onOpenRegister={() => setIsRegisterOpen(true)} />
     <Hero/>
     <Artists />
       <Albums />
       {isOpen && !isAuth && <LoginForm onClose={() => setIsOpen(false)} />}
-
+      {isRegisterOpen && <RegisterForm onClose={() => setIsRegisterOpen(false)} />}
     </div>
   )
 }
