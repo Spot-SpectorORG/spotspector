@@ -49,10 +49,10 @@ function Hero() {
         <div className="about">
           <h1>SpotSpector</h1>
           <ul>
-            <li>Join bllalalalalalaallalalalalalalalalalalalallalla</li>
-            <li>Findlalalalalalalalalalalala</li>
-            <li>Listenlalalalalalalalalalaallaallalaal</li>
-            <li>Enjoylalalalallalalalalalallalalalalalala</li>
+            <li>Join to new music community</li>
+            <li>Find your real inner taste of music</li>
+            <li>Listen and create in anytime</li>
+            <li>Enjoy good sounds and a piece of happy</li>
           </ul>
         </div>
         <div className="contibutors">

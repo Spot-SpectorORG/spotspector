@@ -16,7 +16,7 @@ export function Artists() {
     return <div>Error</div>
   }
 
-  const listArtists = artists.slice(0, 6).map(artist => <li key={artist.public_id} className="artist-card">
+  const listArtists = artists.slice(0, 8).map(artist => <li key={artist.public_id} className="artist-card">
     <a href={`#artist-${artist.public_id}`} className="artist-link" onClick={(e) => { e.preventDefault(); console.log('You clicked the artist:', artist.name, artist.public_id) }}>
       {artist.avatar ? (
         <img src={artist.avatar} alt={artist.name} className="artist-avatar" />
@@ -25,6 +25,15 @@ export function Artists() {
       )}
 
       <p className="artist-name">{artist.name}</p>
+      <div className="artist-intro">
+        <p>Genres: </p>
+        <p>Followers: </p>
+      </div>
+
+      <div className="artist-btn">
+        <button className="see-track-btn">See more</button>
+      <button className="follow-btn">Follow →</button>
+      </div>
     </a>
   </li>)
 
