@@ -26,8 +26,7 @@ export function Artists() {
 
       <p className="artist-name">{artist.name}</p>
       <div className="artist-intro">
-        <p>Genres: </p>
-        <p>Followers: </p>
+        <p>Genres: {artist.genres?.map((g) => g.name).join(', ') || '-'} </p>
       </div>
 
       <div className="artist-btn">
