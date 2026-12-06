@@ -86,6 +86,8 @@ class TrackAdmin(HTML5DateAdminMixin, admin.ModelAdmin):
                     "genres",
                     "audio_file",
                     "track_position",
+                    "plays_count",
+                    "duration_ms",
                     "release_date",
                 ],
             },
