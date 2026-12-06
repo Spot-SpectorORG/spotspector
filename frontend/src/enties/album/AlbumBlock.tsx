@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useAlbumStore } from './albumStore';
-
+import { Play } from 'lucide-react';
 export function Albums() {
   const { albums, fetchAlbum } = useAlbumStore();
 
@@ -17,6 +17,9 @@ export function Albums() {
       )}
 
       <p className="artist-name">{album.title}</p>
+      <button type="button" className="album-play-btn">
+        <Play size={18} fill="#0b0914" />
+      </button>
     </a>
   </li>)
 
@@ -24,7 +27,7 @@ export function Albums() {
     <>
       <section id="albums" className="artists-section">
         <h2 className="artists-title">Popular Albums</h2>
-      <ul className="artists-list">{listAlbums}</ul>
+        <ul className="artists-list">{listAlbums}</ul>
       </section>
     </>
   )

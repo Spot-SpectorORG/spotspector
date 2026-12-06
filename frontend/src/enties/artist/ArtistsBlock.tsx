@@ -1,8 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useArtistStore } from './artistsStore';
+import { Heart } from 'lucide-react';
+
 
 export function Artists() {
   const { artists, isLoading, error, fetchArtists } = useArtistStore();
+  const [followId, setFollowId] = useState<string[]>([]);
+
 
   useEffect(() => {
     fetchArtists()
@@ -31,7 +35,8 @@ export function Artists() {
 
       <div className="artist-btn">
         <button className="see-track-btn">See more</button>
-      <button className="follow-btn">Follow →</button>
+
+        <button className={followId.includes(artist.public_id) ? 'follow-btn active' : 'follow-btn'} onClick={() => setFollowId(followId.includes(artist.public_id) ? followId.filter((id) => id !== artist.public_id) : [...followId, artist.public_id])}>{followId.includes(artist.public_id )? <Heart size={16} fill="#f43f5e" color="f43f5e" /> : 'Follow →' }</button>
       </div>
     </a>
   </li>)
