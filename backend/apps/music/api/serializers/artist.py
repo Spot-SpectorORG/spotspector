@@ -1,11 +1,10 @@
-from rest_framework import serializers
-
+from apps.music.api.serializers.auxiliary_serializers import (
+    AlbumShortInfoSerializer, TrackShortInfoSerializer)
+from apps.music.api.serializers.genre import GenreTypeSerializer
 from apps.music.models.artist import Artist
 from apps.music.models.genre import Genre
-
-from apps.music.api.serializers.genre import GenreTypeSerializer
-
-from apps.music.api.serializers.auxiliary_serializers import AlbumShortInfoSerializer
+from apps.music.models.track import Track
+from rest_framework import serializers
 
 
 class ArtistListSerializer(serializers.ModelSerializer):
@@ -26,11 +25,26 @@ class ArtistCreateSerializer(serializers.ModelSerializer):
 
 class ArtistDetailSerializer(serializers.ModelSerializer):
     genres = GenreTypeSerializer(many=True, read_only=True)
-
     albums = AlbumShortInfoSerializer(many=True, read_only=True)
+    popular_tracks = serializers.SerializerMethodField()
 
     class Meta:
         model = Artist
-        fields = ["public_id", "name", "followers", "genres", "albums", "avatar"]
+        fields = [
+            "public_id",
+            "name",
+            "followers",
+            "avatar",
+            "genres",
+            "albums",
+            "popular_tracks",
+        ]
 
         read_only_fields = ["followers"]
+
+    def get_popular_tracks(self, obj):
+        tracks = getattr(obj, "prefetched_popular_tracks", None)
+        if tracks is None:
+            tracks = obj.tracks.select_related("album").order_by("-plays_count")
+
+        return TrackShortInfoSerializer(tracks[:10], many=True).data
