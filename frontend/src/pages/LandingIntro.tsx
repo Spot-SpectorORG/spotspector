@@ -8,35 +8,37 @@ import {Artists} from '../enties/artist/ArtistsBlock'
 import { useAuthStore } from '../features/auth/authStore'
 import {Albums} from '../enties/album/AlbumBlock'
 import {useState} from 'react'
+import {Link} from 'react-router-dom'
 
-function Navbar({ onOpenLogin, onOpenRegister }: {
-  onOpenLogin: () => void
-  onOpenRegister: () => void
-}) {
-  const { isAuth, logout } = useAuthStore()
+// function Navbar({ onOpenLogin, onOpenRegister }: {
+//   onOpenLogin: () => void
+//   onOpenRegister: () => void
+// }) {
+//   const { isAuth, logout } = useAuthStore()
 
-  return (
-    <div className="navbar">
-      <div className="nav">
-        <div className="nav-logo">
-          <img  className="logo" src={logoIcon} alt="Logo" />
-          <p>SpotSpector</p>
-        </div>
-        <div className="nav-links">
-          <a href="">Home</a>
-          <a href="">About</a>
-          <a href="">Contact</a>
-        </div>
+//   return (
+//     <div className="navbar">
+//       <div className="nav">
+//         <div className="nav-logo">
+//           <img  className="logo" src={logoIcon} alt="Logo" />
+//           <p>SpotSpector</p>
+//         </div>
+//         <div className="nav-links">
+//           <Link to="/">Home</Link>
+//           <Link to="/tracks">Tracks</Link>
+//           <Link to="/albums">Albums</Link>
+//           <Link to="/genres">Genres</Link>
+//         </div>
 
-        {isAuth ? (<button className="login-btn" onClick={logout}>Log out</button>) : (<div className="auth-buttons">
-          <button className="login-btn" onClick={onOpenLogin}>Log in</button>
-          <button className="register-btn" onClick={onOpenRegister}>Sign up</button>
-        </div>
-        )}
-       </div>
-     </div>
-   )
-}
+//         {isAuth ? (<button className="login-btn" onClick={logout}>Log out</button>) : (<div className="auth-buttons">
+//           <button className="login-btn" onClick={onOpenLogin}>Log in</button>
+//           <button className="register-btn" onClick={onOpenRegister}>Sign up</button>
+//         </div>
+//         )}
+//        </div>
+//      </div>
+//    )
+// }
 
 function Hero() {
   const handleScroll = () => {
@@ -143,7 +145,7 @@ export default function RenderLandingPage() {
 
   return (
     <div className="children">
-      <Navbar onOpenLogin={() => setIsOpen(true)} onOpenRegister={() => setIsRegisterOpen(true)} />
+      {/*<Navbar onOpenLogin={() => setIsOpen(true)} onOpenRegister={() => setIsRegisterOpen(true)} />*/}
     <Hero/>
     <Artists />
       <Albums />
