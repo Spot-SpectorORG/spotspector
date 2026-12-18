@@ -4,13 +4,14 @@ import logoIcon from '../../images/spotspector-icon.svg'
 import { useAuthStore } from '../features/auth/authStore';
 import LoginForm from '../features/auth/LoginUser';
 import RegisterForm from '../features/auth/RegisterUser';
-
+import { useUIStore } from '../shared/store/uiStore';
 
  export function Navbar() {
   const { isAuth, logout } = useAuthStore()
-  const [isOpen, setIsOpen] = useState(false);
-    const [isRegisterOpen, setIsRegisterOpen] = useState(false);
+  // const [isOpen, setIsOpen] = useState(false);
+  //   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
 
+      const {isLoginOpen, isRegisterOpen,loginOpen, loginClose,registerOpen,registerClose} = useUIStore()
    return (
     <>
     <div className="navbar">
@@ -30,15 +31,15 @@ import RegisterForm from '../features/auth/RegisterUser';
                     <button className="login-btn" onClick={logout}>Log out</button>
                   ) : (
                     <div>
-                      <button className="login-btn" onClick={() => setIsOpen(true)}>Log in</button>
-                      <button className="register-btn" onClick={() => setIsRegisterOpen(true)} >Sign up</button>
+                      <button className="login-btn" onClick={() => loginOpen()}>Log in</button>
+                      <button className="register-btn" onClick={() => registerOpen()} >Sign up</button>
                     </div>
                   )}
        </div>
     </div>
 
-    {isOpen && !isAuth && <LoginForm onClose={() => setIsOpen(false)} />}
-          {isRegisterOpen && !isAuth && <RegisterForm onClose={() => setIsRegisterOpen(false)} />}
+    {isLoginOpen && !isAuth && <LoginForm onClose={() => loginOpen()} />}
+          {isRegisterOpen && <RegisterForm onClose={() => registerClose()} />}
   </>
    )
 }

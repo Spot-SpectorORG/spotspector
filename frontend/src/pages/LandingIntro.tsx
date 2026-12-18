@@ -8,7 +8,9 @@ import {Artists} from '../enties/artist/ArtistsBlock'
 import { useAuthStore } from '../features/auth/authStore'
 import {Albums} from '../enties/album/AlbumBlock'
 import {useState} from 'react'
-import {Link} from 'react-router-dom'
+// import { Link } from 'react-router-dom'
+import { WhySpector } from '../widgets/WhySpotSpector';
+import { Footer } from '../widgets/Footer'
 
 // function Navbar({ onOpenLogin, onOpenRegister }: {
 //   onOpenLogin: () => void
@@ -151,6 +153,8 @@ export default function RenderLandingPage() {
       <Albums />
       {isOpen && !isAuth && <LoginForm onClose={() => setIsOpen(false)} />}
       {isRegisterOpen && <RegisterForm onClose={() => setIsRegisterOpen(false)} />}
+      <WhySpector />
+      <Footer/>
     </div>
   )
 }
