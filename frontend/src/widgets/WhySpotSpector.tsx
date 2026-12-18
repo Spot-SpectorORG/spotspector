@@ -1,4 +1,9 @@
+import { Link } from 'react-router-dom'
+import {useUIStore} from '../shared/store/uiStore'
+
 export function WhySpector() {
+const {registerOpen} = useUIStore()
+
   return (
 
       <section className="why-block">
@@ -29,7 +34,7 @@ export function WhySpector() {
           <span className="why-tag">Built for Creators</span>
           <h3 className="why-card-title">Drop Your Sound</h3>
           <p className="why-desc">Independent space without complex labels or fees. Upload releases, build your fanbase, and get featured.</p>
-          <button className="why-outline-btn">Join as Artist →</button>
+          <button className="why-outline-btn" onClick={registerOpen}>Join as Artist →</button>
         </div>
 
         <div className="why-wide-card">
@@ -76,7 +81,7 @@ export function WhySpector() {
           </div>
         </div>
 
-        <button className="why-primary-btn">Explore All Tracks →</button>
+        <Link to="/tracks" className="why-primary-btn" >Explore All Tracks →</Link>.
       </div>
 
 
