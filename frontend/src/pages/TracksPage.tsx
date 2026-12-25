@@ -1,5 +1,5 @@
 import {useTrackStore} from '../enties/track/tracksStore'
-import {useState} from 'react'
+import {useState,useEffect} from 'react'
 
 
 const GENRES = ['All', 'Rap', 'Trap', 'Pop', 'Key', 'Electronic', 'Indie'];
@@ -7,6 +7,8 @@ const GENRES = ['All', 'Rap', 'Trap', 'Pop', 'Key', 'Electronic', 'Indie'];
 export function  TracksPage() {
 
   const tracks = useTrackStore((state) => state.tracks)
+  const trackApi = useTrackStore((state) => state.fetchTracks)
+
   const [searchQuery, setSearchQuery] = useState('');
   const [activeGenre, setActiveGenre] = useState('All');
   const [sortBy, setSortBy] = useState('popular');
@@ -20,11 +22,26 @@ export function  TracksPage() {
     return filterActiveGenre && filterSearchQuery;
   });
 
-  const visibleTracks = [...filterTracks].sort((a, b) => {
-    if (sortBy === 'popular') return b.plays_count - a.plays_count;
-    if (sortBy === 'newest') return b.album.release_date.localeCompare(a.album.release_date)
-    return a.album.release_date.localeCompare(b.album.release_date)
-  });
+  // const visibleTracks = [...filterTracks].sort((a, b) => {
+  //   if (sortBy === 'popular') return (b.plays_count ?? 0) - (a.plays_count ?? 0);
+
+  //   const dateA = a.release_date || a.album?.release_date || '';
+  //   const dateB = b.release_date || b.album?.release_date || '';
+
+  //   if (sortBy === 'newest') return dateB.localeCompare(dateA);
+  //   return dateA.localeCompare(dateB);
+  // });
+
+  useEffect(() => {
+    const orderMap: Record<string, string> = {
+          popular: '-plays_count',
+          newest: '-release_date',
+          oldest: 'release_date',
+        };
+
+        trackApi(orderMap[sortBy]);
+
+  },[sortBy, trackApi])
 
   return (
     <div className="tracks-page">
@@ -77,7 +94,7 @@ export function  TracksPage() {
         </div>
 
         <div className="trending-grid">
-                  {visibleTracks.slice(0, 4).map((track) => (
+                  {filterTracks .slice(0, 4).map((track) => (
                     <article key={track.public_id} className="trending-card">
                       <div className="trending-cover-wrap">
                         {track.cover ? (
@@ -111,6 +128,119 @@ export function  TracksPage() {
           ))}
         </div>
       </section>
+
+
+        <section className="all-tracks-section">
+          <h2 className="section-title">All Tracks</h2>
+
+          <div className="tracks-table">
+            <div className="tracks-table-head">
+              <div className="track-col-index">#</div>
+              <div className="track-col-title">TITLE</div>
+              <div className="track-col-album">ALBUM</div>
+              <div className="track-col-genre">GENRE</div>
+              <div className="track-col-plays">PLAYS</div>
+              <div className="track-col-time">TIME</div>
+              <div className="track-col-action" />
+            </div>
+
+            <div className="tracks-table-body">
+              {filterTracks.map((track, index) => (
+                <div key={track.public_id} className="track-row">
+                  <div className="track-col-index">
+                    <span className="track-num">{index + 1}</span>
+                    <button type="button" className="track-row-play">
+                      ▶
+                    </button>
+                  </div>
+
+                  <div className="track-col-title">
+                    {track.cover ? (
+                      <img src={track.cover} alt={track.title} className="track-row-cover" />
+                    ) : (
+                      <div className="track-row-placeholder" />
+                    )}
+
+                    <div className="track-row-info">
+                      <div className="track-row-name">{track.title}</div>
+                      <div className="track-row-artist">
+                        {track.artists.map((a) => a.name).join(', ')}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="track-col-album">{track.album.title}</div>
+
+                  <div className="track-col-genre">
+                    {track.genre && <span className="track-genre-badge">{track.genre}</span>}
+                  </div>
+
+                  <div className="track-col-plays">{track.plays_count}</div>
+                  <div className="track-col-time">{track.duration_ms || '--:--'}</div>
+
+                  <div className="track-col-action">
+                    <button type="button" className="track-action-btn">
+                      ♥
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+
+
+
+      <div className="player-bar">
+        <div className="player-bar-inner">
+          <div className="player-left">
+            <div className="player-cover-placeholder" />
+            <div className="player-track-info">
+              <div className="player-track-title">Paper Satellites</div>
+              <div className="player-track-artist">Lune Atlas</div>
+            </div>
+            <button type="button" className="player-like-btn">
+              ♥
+            </button>
+          </div>
+
+          <div className="player-center">
+            <div className="player-controls">
+              <button type="button" className="player-step-btn">
+                ⏮
+              </button>
+              <button type="button" className="player-main-btn">
+                ❚❚
+              </button>
+              <button type="button" className="player-step-btn">
+                ⏭
+              </button>
+            </div>
+
+            <div className="player-progress-wrap">
+              <span className="player-time">1:15</span>
+              <div className="player-progress-bar">
+                <div className="player-progress-fill" />
+                <div className="player-progress-thumb" />
+              </div>
+              <span className="player-time">3:24</span>
+            </div>
+          </div>
+
+          <div className="player-right">
+            <button type="button" className="player-vol-btn">
+              ♪
+            </button>
+            <div className="player-vol-bar">
+              <div className="player-vol-fill" />
+              <div className="player-vol-thumb" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+
     </div>
   );
 };
