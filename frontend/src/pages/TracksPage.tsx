@@ -1,5 +1,6 @@
 import {useTrackStore} from '../enties/track/tracksStore'
 import {useState,useEffect} from 'react'
+import { formatDuration } from '../shared/utils/formatDuration';
 
 
 const GENRES = ['All', 'Rap', 'Trap', 'Pop', 'Key', 'Electronic', 'Indie'];
@@ -176,7 +177,11 @@ export function  TracksPage() {
                   </div>
 
                   <div className="track-col-plays">{track.plays_count}</div>
-                  <div className="track-col-time">{track.duration_ms || '--:--'}</div>
+                  {/*<div className="track-col-time">{track.duration_ms || '--:--'}</div>*/}
+                  <span>{formatDuration(track.duration_ms)}</span>
+
+
+
 
                   <div className="track-col-action">
                     <button type="button" className="track-action-btn">
