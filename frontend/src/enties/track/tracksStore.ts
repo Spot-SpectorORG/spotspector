@@ -49,11 +49,11 @@ export type Track = {
   public_id: string,
   title: string,
   artists: { public_id: string; name: string }[],
-  album: { public_id: string, title: string, release_date: string | null },
+  album: { public_id: string, title: string, release_date?: string | null, cover?: string | null } | null,
   plays_count: number,
   duration_ms: number | null,
   genre?: string;
-  cover?: string;
+  cover?: string | null;
   release_date?: string | null;
 }
 
