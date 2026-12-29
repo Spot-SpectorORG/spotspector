@@ -33,6 +33,9 @@ export function  TracksPage() {
   //   return dateA.localeCompare(dateB);
   // });
 
+
+
+
   useEffect(() => {
     const orderMap: Record<string, string> = {
           popular: '-plays_count',
@@ -95,12 +98,12 @@ export function  TracksPage() {
         </div>
 
         <div className="trending-grid">
-                  {filterTracks .slice(0, 4).map((track) => (
+          {filterTracks.slice(0, 4).map((track) => (
                     <article key={track.public_id} className="trending-card">
                       <div className="trending-cover-wrap">
-                        {track.cover ? (
+                        {(track.album?.cover || track.cover)? (
                           <img
-                            src={track.cover}
+                            src={track.album?.cover || track.cover || ''}
                             alt={track.title}
                             className="trending-cover-img"
                           />
@@ -156,8 +159,8 @@ export function  TracksPage() {
                   </div>
 
                   <div className="track-col-title">
-                    {track.cover ? (
-                      <img src={track.cover} alt={track.title} className="track-row-cover" />
+                    {(track.album?.cover || track.cover) ? (
+                      <img src={track.album?.cover || track.cover || ''} alt={track.title} className="track-row-cover" />
                     ) : (
                       <div className="track-row-placeholder" />
                     )}
