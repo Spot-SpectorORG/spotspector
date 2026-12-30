@@ -1,5 +1,4 @@
-from apps.music.api.serializers.auxiliary_serializers import \
-    ArtistNameSerializer
+from apps.music.api.serializers.auxiliary_serializers import ArtistNameSerializer
 from apps.music.api.serializers.genre import GenreTypeSerializer
 from apps.music.models.album import Album
 from apps.music.models.artist import Artist
@@ -12,7 +11,13 @@ class AlbumListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Album
-        fields = ["public_id", "title", "artists", "cover", "release_date"]
+        fields = [
+            "public_id",
+            "title",
+            "artists",
+            "cover",
+            "release_date",
+        ]
 
 
 class AlbumCreateSerializer(serializers.ModelSerializer):
@@ -22,7 +27,14 @@ class AlbumCreateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Album
-        fields = ["public_id", "title", "artists", "cover", "release_date"]
+        fields = [
+            "public_id",
+            "title",
+            "artists",
+            "cover",
+            "background",
+            "release_date",
+        ]
 
 
 class TrackInfoInsideAlbumSerializer(serializers.ModelSerializer):
@@ -47,4 +59,12 @@ class AlbumDetailSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Album
-        fields = ["public_id", "title", "artists", "tracks", "cover", "release_date"]
+        fields = [
+            "public_id",
+            "title",
+            "artists",
+            "tracks",
+            "cover",
+            "background",
+            "release_date",
+        ]

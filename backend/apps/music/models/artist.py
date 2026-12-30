@@ -1,10 +1,9 @@
 from django.db import models
-from utils.models import (ImageOptimizationMixin, UploadToPath,
-                          generate_short_uuid)
+from utils.models import ImageOptimizationMixin, UploadToPath, generate_short_uuid
 
 
 class Artist(ImageOptimizationMixin, models.Model):
-    image_size_config = {"avatar": (600, 600)}
+    image_size_config = {"avatar": (600, 600), "background": (1280, 960)}
 
     public_id = models.CharField(
         max_length=10,
@@ -16,6 +15,14 @@ class Artist(ImageOptimizationMixin, models.Model):
     avatar = models.ImageField(
         upload_to=UploadToPath("images/artists"),
         verbose_name="Artist avatar",
+        storage=ImageOptimizationMixin.get_image_storage,
+        blank=True,
+        null=True,
+    )
+
+    background = models.ImageField(
+        upload_to=UploadToPath("background/artists"),
+        verbose_name="Artist background",
         storage=ImageOptimizationMixin.get_image_storage,
         blank=True,
         null=True,
