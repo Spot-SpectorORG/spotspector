@@ -48,7 +48,7 @@ import {BASE_URL} from '../../shared/api/client'
 export type Track = {
   public_id: string,
   title: string,
-  artists: { public_id: string; name: string }[],
+  artists: { public_id: string; name: string; avatar?: string | null; }[],
   album: { public_id: string, title: string, release_date?: string | null, cover?: string | null } | null,
   plays_count: number,
   duration_ms: number | null,

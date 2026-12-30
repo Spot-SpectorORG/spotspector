@@ -101,9 +101,9 @@ export function  TracksPage() {
           {filterTracks.slice(0, 4).map((track) => (
                     <article key={track.public_id} className="trending-card">
                       <div className="trending-cover-wrap">
-                        {(track.album?.cover || track.cover)? (
+                        {track.artists?.[0]?.avatar ? (
                           <img
-                            src={track.album?.cover || track.cover || ''}
+                            src={track.artists[0].avatar}
                             alt={track.title}
                             className="trending-cover-img"
                           />
@@ -159,8 +159,8 @@ export function  TracksPage() {
                   </div>
 
                   <div className="track-col-title">
-                    {(track.album?.cover || track.cover) ? (
-                      <img src={track.album?.cover || track.cover || ''} alt={track.title} className="track-row-cover" />
+                    {track.artists?.[0]?.avatar ? (
+                      <img src={track.artists[0].avatar} alt={track.title} className="track-row-cover" />
                     ) : (
                       <div className="track-row-placeholder" />
                     )}
