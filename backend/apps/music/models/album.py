@@ -1,11 +1,11 @@
 from django.db import models
-from utils.models import (ImageOptimizationMixin, UploadToPath,
-                          generate_short_uuid)
+from utils.models import ImageOptimizationMixin, UploadToPath, generate_short_uuid
 
 
 class Album(ImageOptimizationMixin, models.Model):
     image_fields_config = {
         "cover": (1000, 1000),
+        "background": (1280, 960),
     }
 
     public_id = models.CharField(
@@ -21,6 +21,14 @@ class Album(ImageOptimizationMixin, models.Model):
         storage=ImageOptimizationMixin.get_image_storage,
         null=True,
         blank=True,
+    )
+
+    background = models.ImageField(
+        upload_to=UploadToPath("background/albums"),
+        verbose_name="Album background",
+        storage=ImageOptimizationMixin.get_image_storage,
+        blank=True,
+        null=True,
     )
 
     title = models.CharField(max_length=100, blank=False, verbose_name="Title of album")
