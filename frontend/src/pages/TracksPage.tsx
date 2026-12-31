@@ -10,6 +10,7 @@ export function  TracksPage() {
   const tracks = useTrackStore((state) => state.tracks)
   const trackApi = useTrackStore((state) => state.fetchTracks)
 
+
   const [searchQuery, setSearchQuery] = useState('');
   const [activeGenre, setActiveGenre] = useState('All');
   const [sortBy, setSortBy] = useState('popular');
@@ -200,7 +201,7 @@ export function  TracksPage() {
 
 
 
-      <div className="player-bar">
+      {/*<div className="player-bar">
         <div className="player-bar-inner">
           <div className="player-left">
             <div className="player-cover-placeholder" />
@@ -246,7 +247,7 @@ export function  TracksPage() {
             </div>
           </div>
         </div>
-      </div>
+      </div>*/}
 
 
     </div>
