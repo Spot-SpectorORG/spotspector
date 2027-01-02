@@ -1,4 +1,5 @@
-from apps.music.api.serializers.auxiliary_serializers import ArtistNameSerializer
+from apps.music.api.serializers.auxiliary_serializers import \
+    ArtistNameSerializer
 from apps.music.api.serializers.genre import GenreTypeSerializer
 from apps.music.models.album import Album
 from apps.music.models.artist import Artist
