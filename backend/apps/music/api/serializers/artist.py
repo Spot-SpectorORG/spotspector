@@ -1,11 +1,8 @@
 from apps.music.api.serializers.auxiliary_serializers import (
-    AlbumShortInfoSerializer,
-    TrackShortInfoSerializer,
-)
+    AlbumShortInfoSerializer, TrackShortInfoSerializer)
 from apps.music.api.serializers.genre import GenreTypeSerializer
 from apps.music.models.artist import Artist
 from apps.music.models.genre import Genre
-from apps.music.models.track import Track
 from rest_framework import serializers
 
 

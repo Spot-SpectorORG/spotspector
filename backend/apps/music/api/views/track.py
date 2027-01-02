@@ -1,4 +1,3 @@
-from apps.music.api.pagination.track import TrackListPagination
 from apps.music.api.serializers.track import (TrackCreateSerializer,
                                               TrackDetailSerializer,
                                               TrackListSerializer)
@@ -6,7 +5,7 @@ from apps.music.models.track import Track
 from apps.music.selectors.track import get_track_stream_url
 from django_filters.rest_framework import DjangoFilterBackend
 from drf_spectacular.utils import extend_schema
-from rest_framework import generics, status
+from rest_framework import generics
 from rest_framework.filters import OrderingFilter, SearchFilter
 from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import AllowAny
